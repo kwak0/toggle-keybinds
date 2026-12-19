@@ -1,21 +1,20 @@
 package dev.kwak0.toggle_keybinds;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ContainerObjectSelectionList;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.ChatFormatting;
-import org.jspecify.annotations.NonNull;
-
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.ContainerObjectSelectionList;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 public class ToggleableKeybindingWidget extends ContainerObjectSelectionList<ToggleableKeybindingWidget.Entry> {
 
@@ -78,9 +77,9 @@ public class ToggleableKeybindingWidget extends ContainerObjectSelectionList<Tog
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
             addButton.setPosition(getContentX() + (getRowWidth() - addButton.getWidth()) / 2, getContentY() + 3);
-            addButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+            addButton.extractRenderState(graphics);
         }
 
         @Override
@@ -130,19 +129,19 @@ public class ToggleableKeybindingWidget extends ContainerObjectSelectionList<Tog
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-            context.text(minecraft.font, Component.translatable("toggle_keybinds.modmenuscreen.binding.slot1"),
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            graphics.text(minecraft.font, Component.translatable("toggle_keybinds.modmenuscreen.binding.slot1"),
                     getContentX(), getContentY() + getContentHeight() / 2 - 4, -1);
             slot1TextField.setPosition(getContentX() + 40, getContentY() - 2);
-            slot1TextField.extractRenderState(context, mouseX, mouseY, deltaTicks);
-            context.text(minecraft.font, Component.translatable("toggle_keybinds.modmenuscreen.binding.slot2"),
+            slot1TextField.extractRenderState(graphics);
+            graphics.text(minecraft.font, Component.translatable("toggle_keybinds.modmenuscreen.binding.slot2"),
                     slot1TextField.getX() + slot1TextField.getWidth() + 10, getContentY() + getContentHeight() / 2 - 4, -1);
             slot2TextField.setPosition(slot1TextField.getX() + slot1TextField.getWidth() + 50, getContentY() -2);
-            slot2TextField.extractRenderState(context, mouseX, mouseY, deltaTicks);
+            slot2TextField.extractRenderState(graphics);
             removeButton.setPosition(scrollBarX() - 10 - editButton.getWidth(), getContentY() - 2);
-            removeButton.extractRenderState(context,  mouseX, mouseY, deltaTicks);
+            removeButton.extractRenderState(graphics);
             editButton.setPosition(removeButton.getX() - 5 - editButton.getWidth(), getContentY() -2);
-            editButton.extractRenderState(context,  mouseX, mouseY, deltaTicks);
+            editButton.extractRenderState(graphics);
         }
 
         @Override

@@ -1,10 +1,10 @@
 package dev.kwak0.toggle_keybinds;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
-import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 
 public class ToggleKey {
     private InputConstants.Key key;
@@ -28,7 +28,7 @@ public class ToggleKey {
             this.key = InputConstants.UNKNOWN;
             return;
         }
-        this.key = InputConstants.getKey(new KeyEvent(keyCode, -1, -1));
+        this.key = InputConstants.getKey(new KeyEvent(keyCode, -1, -1, false));
         // Creating mouse keys with InputConstants.getKey() causes getLocalisedName() to not return the right name.
         if (getKeyType() == KeyType.MOUSE) {
             this.key = InputConstants.Type.MOUSE.getOrCreate(keyCode);
